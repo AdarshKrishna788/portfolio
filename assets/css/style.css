@@ -1,3 +1,4 @@
+/* ================= GLOBAL ================= */
 * {
   margin: 0;
   padding: 0;
@@ -7,19 +8,21 @@
 
 body {
   background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
-  color: #fff;
+  color: #ffffff;
   scroll-behavior: smooth;
+  line-height: 1.6;
 }
 
-
+/* ================= HEADER ================= */
 header {
   position: fixed;
   width: 100%;
   top: 0;
+  left: 0;
+  padding: 18px 8%;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 15px 8%;
   background: rgba(0, 0, 0, 0.7);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid rgba(255,255,255,0.1);
@@ -27,14 +30,19 @@ header {
 }
 
 header h1 {
-  font-size: 24px;
+  font-size: 22px;
   color: #00f7ff;
 }
 
+nav {
+  display: flex;
+  align-items: center;
+}
+
 nav a {
-  color: #fff;
   margin-left: 25px;
   text-decoration: none;
+  color: #ffffff;
   font-weight: 500;
   position: relative;
   transition: 0.3s ease;
@@ -44,7 +52,7 @@ nav a::after {
   content: "";
   position: absolute;
   left: 0;
-  bottom: -6px;
+  bottom: -5px;
   width: 0%;
   height: 2px;
   background: #00f7ff;
@@ -59,41 +67,17 @@ nav a:hover::after {
   width: 100%;
 }
 
-
+/* ================= SECTIONS ================= */
 section {
   padding: 120px 10%;
   min-height: 100vh;
-  opacity: 0;
-  transform: translateY(60px);
-  transition: all 1s ease;
 }
 
-section.show {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-section h2 {
-  font-size: 32px;
-  margin-bottom: 30px;
-  position: relative;
-  display: inline-block;
-}
-
-section h2::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -10px;
-  width: 100%;
-  height: 3px;
-  background: #00f7ff;
-}
-
-
+/* ================= HOME ================= */
 .home {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 60px;
 }
 
@@ -103,30 +87,26 @@ section h2::after {
 }
 
 .typing {
+  font-size: 28px;
   color: #00f7ff;
-  font-size: 30px;
-  height: 30px;
   margin-bottom: 15px;
 }
 
 .home p {
-  max-width: 600px;
+  max-width: 550px;
+  color: #ddd;
 }
 
 .home img {
-  width: 260px;
-  height: 260px;
+  width: 280px;
+  height: 280px;
   border-radius: 50%;
   border: 5px solid #00f7ff;
-  object-fit: fill;
-  animation: float 4s ease-in-out infinite;
+  object-fit: cover;
+  box-shadow: 0 10px 30px rgba(0, 247, 255, 0.3);
 }
 
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-15px); }
-}
-
+/* ================= BUTTON ================= */
 .btn {
   display: inline-block;
   padding: 12px 28px;
@@ -143,29 +123,29 @@ section h2::after {
   background: #ffffff;
 }
 
-
+/* ================= CARDS ================= */
 .card {
-  position: relative;
   background: rgba(255, 255, 255, 0.08);
-  padding: 25px 25px 25px 35px;
+  padding: 25px;
   margin-top: 25px;
   border-radius: 15px;
   backdrop-filter: blur(10px);
-  border-left: 4px solid #ff3b3b;
+  border-left: 4px solid #00f7ff;
   box-shadow: 0 8px 25px rgba(0,0,0,0.3);
-  transition: all 0.4s ease;
+  transition: 0.4s ease;
 }
 
 .card:hover {
-  transform: translateY(-10px) scale(1.02);
+  transform: translateY(-8px);
   box-shadow: 0 15px 35px rgba(0, 247, 255, 0.3);
 }
 
-
-p {
-  line-height: 1.7;
-  color: #ddd;
-  font-size: 15px;
+/* ================= SKILLS ================= */
+.skills-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  margin-top: 30px;
 }
 
 .skills span {
@@ -173,9 +153,7 @@ p {
   background: rgba(0, 247, 255, 0.15);
   color: #00f7ff;
   padding: 8px 18px;
-  margin: 8px 6px;
   border-radius: 30px;
-  font-size: 14px;
   border: 1px solid #00f7ff;
   transition: 0.3s ease;
 }
@@ -185,49 +163,18 @@ p {
   color: #000;
 }
 
-
-.contact i {
-  margin-right: 10px;
-  color: #00f7ff;
-}
-
+/* ================= FOOTER ================= */
 footer {
   text-align: center;
   padding: 25px;
   background: rgba(0, 0, 0, 0.8);
-  font-size: 14px;
-  letter-spacing: 1px;
   border-top: 1px solid rgba(255,255,255,0.1);
-
-}
-.link {
-  text-decoration: none;    
-  color: #ffffff;
-  position: relative;
-  transition: color 0.3s ease;
+  font-size: 14px;
 }
 
-.link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -4px;
-  width: 0%;
-  height: 2px;
-  background: #00f7ff;
-  transition: width 0.3s ease;
-}
+/* ================= TABLET ================= */
+@media (max-width: 992px) {
 
-.link:hover {
-  color: #00f7ff;
-}
-
-.link:hover::after {
-  width: 100%;
-}
-
-
-@media (max-width: 900px) {
   .home {
     flex-direction: column;
     text-align: center;
@@ -237,25 +184,53 @@ footer {
     margin-top: 30px;
   }
 
-  nav a {
-    margin-left: 15px;
-  }
   .skills-container {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 30px;
-  margin-top: 30px;
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
+/* ================= MOBILE ================= */
+@media (max-width: 600px) {
 
+  header {
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px 5%;
+  }
 
+  nav {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
 
+  nav a {
+    margin: 8px;
+    font-size: 14px;
+  }
 
-@media (max-width: 900px) {
+  section {
+    padding: 100px 6%;
+  }
+
+  .home-text h2 {
+    font-size: 28px;
+  }
+
+  .typing {
+    font-size: 20px;
+  }
+
+  .home img {
+    width: 200px;
+    height: 200px;
+  }
+
   .skills-container {
     grid-template-columns: 1fr;
   }
-}
 
+  .btn {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
 }
-
